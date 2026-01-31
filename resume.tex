@@ -1,0 +1,129 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.65in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+% ====================
+% Section and subsection formatting
+% ====================
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\bfseries}{}{0em}{}
+
+% Add extra space after section/subsection titles
+\titlespacing*{\section}{0pt}{0pt}{0.5em}       % section title above/below spacing
+\titlespacing*{\subsection}{0pt}{0pt}{0.4em}    % subsection title above/below spacing
+
+% ====================
+% List formatting
+% ====================
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt, leftmargin=*}
+
+% ====================
+% Paragraph and line spacing
+% ====================
+\setlength{\parskip}{0pt}    % no extra space between paragraphs
+\setlength{\parindent}{0pt}  % no indent
+\linespread{0.95}            % slight line spacing reduction
+
+\pagenumbering{gobble}
+
+\begin{document}
+
+%====================
+% Header
+%====================
+\begin{center}
+    {\LARGE \textbf{Jacob Dresdale}} \\[4pt]
+    San Francisco, CA \\
+    845-514-8018 \;|\;
+    \href{mailto:dresdale.jacob@gmail.com}{dresdale.jacob@gmail.com} \;|\;
+    \href{https://www.linkedin.com/in/jacob-dresdale-6301778b/}{linkedin.com/in/jacob-dresdale}
+\end{center}
+
+Seasoned Systems Engineer with deep experience designing, building, and automating predictable, consistent, and well-documented infrastructure workflows. Proven success in large-scale deployments, process standardization, and driving system reliability. Skilled in Terraform, Kubernetes, Docker, Argo CD, and scripting, with a strong focus on enabling teams to adopt repeatable best practices.
+
+%====================
+% Experience
+%====================
+\section*{Professional Experience}
+
+\subsection*{Senior Cloud Infrastructure Engineer — Quantcast}
+\textit{San Francisco, CA \hfill Mar 2019 -- Present}
+
+\begin{itemize}
+    \item Led a cross-team Terraform modernization, manually updating all active Terraform repositories to Terraform 1.0 GA standards within a single quarter. Ensured zero drift between code and state, developed a standardized asset-tagging module to enforce team ownership, improving incident resolution and service uptime, and authored supporting documentation. Secured leadership buy-in for this high-impact initiative outside typical infrastructure scope.
+    \item Authored large-scale Terraform deployment frameworks for multi-cluster EKS, IAM, S3, and AWS Service Control Policies. Drove organization-wide standardization, implemented need-based improvements, and ensured predictable, auditable, maintainable deployments.
+    \item Standardized CI/CD pipelines using ArgoCD, Jenkins, GitHub Actions, and Helm, enabling reliable, repeatable deployments and reducing manual intervention. Authored pipeline documentation for team adoption and onboarding.
+    \item Developed an automated certificate and secret lifecycle system, leveraging Terraform, cert-manager, Kubernetes, Vault, ACM, Reloader, and ExternalSecrets. Terraform defined certificate objects and tags; cert-manager handled issuance. A cron job synced Kubernetes secrets to Vault and updated ACM only when payloads differed. Vault + Reloader + ExternalSecrets enabled passive secret injection across clusters, eliminating certificate and secret-related incidents. Authored operational documentation and presented the system at a HashiCorp conference.
+    \item Project Lead for migrating from Terraform Enterprise to Atlantis, standardizing workspace practices and policy governance. Coordinated cross-team adoption, prototyped a long-term open-source solution, and achieved \$100K annual cost savings. Authored documentation for workflow adoption.
+    \item Developed a hardened multi-architecture Docker image and Helm chart for Atlantis, including Infracost and Python dependencies. Extended Atlantis with a custom Infracost workflow, running cost analyses on PRs, followed by a Python parser to generate concise, expandable markdown comments, giving engineers clear visibility into large infrastructure changes.
+    \item Co-developed a modernized Docker registry using Harbor, packaged as a Helm chart. Leveraged RDS with backups, Vault-based credential injection, and Harbor-managed caching with retention policies. Updated Docker build pipelines across teams, and backported existing images using a custom automation script, scraping the legacy registry via API to generate an inventory and then processing images in bulk. Authored deployment and operational documentation for reliable adoption.
+    \item Migrated monitoring from Datadog to Prometheus and co-developed a Python Playwright synthetic testing framework on AWS Fargate, improving observability, test coverage, and system reliability while reducing costs.
+    \item Engineered Terraform-driven AWS Service Control Policies with built-in policy-size validation and global enforcement, standardizing SCP design patterns for safe multi-team deployments, and providing guidance documentation.
+    \item Participated in a rotating on-call schedule, handling all customer tickets and requests for the week, coordinating with the IMOC for multi-team services, and participating in incident reviews to identify and execute remediation steps, ensuring high system reliability and timely resolution.
+    \item Executed Qualys and Lacework security audits with full remediation, strengthening compliance posture and eliminating repeat vulnerabilities.
+\end{itemize}
+
+\vspace{0em}
+\newpage  % keep page break here for neat 2-page layout
+
+\subsection*{Linux Server Administration \& Support — Qwilt}
+\textit{Redwood City, CA \hfill Jul 2018 -- Dec 2018}
+
+\begin{itemize}
+    \item Installed, deployed, and managed over 100 Qwilt OS systems across Cisco UCS and Dell servers, implementing scripts and processes for predictable, large-scale operations. Enabled maintenance windows aligned with customer schedules, with documented workflows for reproducibility.
+    \item Automated recurring operational tasks with Bash and Python, enabling bulk updates, rapid rollouts, and reduced manual intervention, and authored process documentation for team adoption.
+    \item Collaborated with development teams on root cause analysis, documenting findings and remediation steps to improve platform stability and software quality.
+    \item Implemented and documented global OpenCaching deployments, improving caching efficiency, reducing latency, and ensuring repeatable, auditable workflows.
+    \item Developed “Apollo” automation missions for bulk updates across distributed systems, minimizing downtime and improving operational predictability, with documentation for maintenance and extension.
+    \item Improved and standardized internal documentation for processes, procedures, and operational how-tos, making workflows easy to learn, procedural, and repeatable, enhancing team efficiency and onboarding.
+    \item Participated in a rotating on-call schedule, handling all customer tickets and requests for the week, coordinating with cross-team operations (IMOC) when necessary, and participating in incident reviews to identify and execute remediation steps, maintaining continuous service availability.
+\end{itemize}
+
+\vspace{0.5em}
+
+\subsection*{Network Support Engineer — Cisco Meraki}
+\textit{San Francisco, CA \hfill Jun 2016 -- Jul 2018}
+
+\begin{itemize}
+    \item Resolved complex Layer 3 routing and topology issues across Meraki hardware, improving network reliability, traffic predictability, and maintainability for enterprise deployments.
+    \item Identified and remediated network design flaws, implementing consistent, scalable configurations that enhanced performance and supported repeatable deployments.
+    \item Handled high-priority escalations for Fortune 500 clients, performing detailed packet analysis and root cause investigations. Reproduced customer-reported bugs in a lab environment, documented findings including packet captures and reasoning, and collaborated with relevant teams to develop patches and permanent fixes. Proactively taught customers why issues occurred and how to prevent them, reducing repeat incidents and support calls.
+    \item Designed a dynamic Layer 3 switch topology visualization for the Meraki dashboard, creating rough sketches mapping how routing information should be represented for troubleshooting across customer-specific network topologies. Collaborated with the UI team, who implemented a comprehensive interface leveraging underlying APIs, streamlining customer troubleshooting and improving operational clarity.
+    \item Authored training materials and led onboarding sessions for new hires, standardizing troubleshooting procedures and raising team proficiency in diagnosing and resolving network issues.
+\end{itemize}
+
+\vspace{0.5em}
+
+\subsection*{Systems Administrator — Rochester Institute of Technology}
+\textit{Rochester, NY \hfill Jun 2014 -- May 2016}
+
+\subsection*{Network Administrator — Ulster Greene ARC}
+\textit{Kingston, NY \hfill May 2012 -- Feb 2013}
+
+%====================
+% Education
+%====================
+\section*{Education}
+
+\subsection*{Bachelor of Science — Computing Security}
+Rochester Institute of Technology \hfill 2016
+
+\subsection*{Berkshire Community College}
+\hfill 2013
+
+%====================
+% Skills
+%====================
+\section*{Technical Skills}
+Terraform, Kubernetes, AWS, Docker, Helm, Argo CD, GitHub Actions, Jenkins, Vault, cert-manager, Prometheus, Atlantis, Infracost, Python, Bash, CI/CD, Infrastructure as Code, Cloud Security, Linux, Networking
+
+%====================
+% Interests
+%====================
+\section*{Interests}
+Anime/Manga, Weightlifting, Cooking, Homelab
+
+\end{document}
